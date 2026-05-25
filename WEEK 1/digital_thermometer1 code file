@@ -1,0 +1,59 @@
+#include <LiquidCrystal.h>
+
+// LCD Pins: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(8, 7, 6, 5, 4, 3);
+
+// LM35 Sensor connected to A0
+const int sensorPin = A0;
+
+// Variables
+float voltage = 0.0;
+float temperatureC = 0.0;
+
+void setup() 
+{
+  // Start Serial Monitor
+  Serial.begin(9600);
+
+  // Initialize LCD
+  lcd.begin(16, 2);
+
+  // Welcome Message
+  lcd.setCursor(0, 0);
+  lcd.print("Digital Thermo");
+  lcd.setCursor(0, 1);
+  lcd.print("Initializing...");
+  
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() 
+{
+  // Read analog value from LM35
+  int reading = analogRead(sensorPin);
+
+  // Convert analog reading to voltage
+  voltage = reading * (5.0 / 1023.0);
+
+  // Convert voltage to temperature in Celsius
+  temperatureC = voltage * 100.0;
+
+  // Print on Serial Monitor
+  Serial.print("Temperature: ");
+  Serial.print(temperatureC);
+  Serial.println(" C");
+
+  // Display on LCD
+  lcd.setCursor(0, 0);
+  lcd.print("Temperature:");
+
+  lcd.setCursor(0, 1);
+  lcd.print(temperatureC);
+
+  // Degree Symbol
+  lcd.print((char)223);
+  lcd.print("C   ");
+
+  delay(1000);
+}
